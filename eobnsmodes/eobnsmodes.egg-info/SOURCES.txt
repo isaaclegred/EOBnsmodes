@@ -1,0 +1,7 @@
+LICENSE
+README.md
+pyproject.toml
+eobnsmodes/eobnsmodes.egg-info/PKG-INFO
+eobnsmodes/eobnsmodes.egg-info/SOURCES.txt
+eobnsmodes/eobnsmodes.egg-info/dependency_links.txt
+eobnsmodes/eobnsmodes.egg-info/top_level.txt

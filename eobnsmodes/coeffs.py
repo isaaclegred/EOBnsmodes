@@ -6,7 +6,7 @@ import scipy.special as special
 
 from numba import njit
 
-from .constants import *
+from eobnsmodes.constants import *
 
 @njit(cache=True)
 def get_eob_coeffs(par):

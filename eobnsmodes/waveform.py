@@ -24,9 +24,9 @@ import scipy.special as special
 import warnings
 from numba import njit
 
-from .constants import *
-from . import dynamics as dyn
-from . import coeffs as cfs
+from eobnsmodes.constants import *
+from eobnsmodes import dynamics as dyn
+from eobnsmodes import coeffs as cfs
 
 ######################
 # top-level wrappers #
@@ -132,6 +132,7 @@ def get_hDL_M_modes_vs_t(**kwargs):
     S1 = chi1z * SM1
     MOmegaS1 = S1 / I1 * tMt # note freq is normed by total mass
     E1_mu = E1 / Emu
+
 
     # compile a list of modes
     n_mode1 = len(ll1)
@@ -240,6 +241,7 @@ def get_hDL_M_modes_vs_t(**kwargs):
     lam1_l3_M7 = lam1_l3_M1_7 * X1**7.
     lam2_l2_M5 = lam2_l2_M2_5 * X2**5.
     lam2_l3_M7 = lam2_l3_M2_7 * X2**7.
+
 
     # coefficients
     par = np.array([eta, X1, X2, chi1z, chi2z, 

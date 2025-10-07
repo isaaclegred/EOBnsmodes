@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eobnsmodes"
+version = "0.1.0"
+description = "A simple Python project with bundled external code"
+authors = [
+  { name="Your Name", email="you@example.com" }
+]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+
+
+
+[tool.setuptools.package-dir]
+"" = "eobnsmodes"
+
+[tool.setuptools.packages.find]
+where = ["eobnsmodes"]
