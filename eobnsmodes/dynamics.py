@@ -23,7 +23,7 @@ import scipy.integrate as integ
 import scipy.special as special
 from numba import njit
 
-from .constants import *
+from eobnsmodes.constants import *
 
 ##############################
 
