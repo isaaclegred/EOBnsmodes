@@ -261,8 +261,10 @@ def eob_waveform_model(t, t0, luminosity_distance, mass_1, mass_2, chi_1, chi_2,
     lambda_1, lambda_2 = bilby.gw.conversion.lambda_tilde_delta_lambda_tilde_to_lambda_1_lambda_2(lambda_tilde, delta_lambda_tilde, mass_1, mass_2)
     return eval_eob_model(t, t0, luminosity_distance, mass_1, mass_2, chi_1, chi_2, lambda_1, lambda_2, iota=iota, r_M_init=r_M_init, phi_init=phi_init)
 
-def eob_waveform_model_moi(t, t0, luminosity_distance, mass_1, mass_2, chi_1, chi_2, lambda_tilde, delta_lambda_tilde, I1, I2, iota=np.pi/2, r_M_init=18.0, phi_init=0.0):
+def eob_waveform_model_moi(t, t0, luminosity_distance, mass_1, mass_2, chi_1, chi_2, lambda_tilde, delta_lambda_tilde, delta_I1, delta_I2, iota=np.pi/2, r_M_init=18.0, phi_init=0.0):
     lambda_1, lambda_2 = bilby.gw.conversion.lambda_tilde_delta_lambda_tilde_to_lambda_1_lambda_2(lambda_tilde, delta_lambda_tilde, mass_1, mass_2)
+    I1 = I_of_lambda(lambda_1) + delta_I1
+    I2 = I_of_lambda(lambda_2) + delta_I2
     return eval_eob_model(t, t0, luminosity_distance, mass_1, mass_2, chi_1, chi_2, lambda_1, lambda_2, iota=iota, r_M_init=r_M_init, phi_init=phi_init, I1=I1, I2=I2)
 
 def eob_waveform_model_fd(f, t0, luminosity_distance, mass_1, mass_2, chi_1, chi_2, lambda_tilde, delta_lambda_tilde, iota, r_M_init, phi_init, fiducial,  **waveform_kwargs):
