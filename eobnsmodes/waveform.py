@@ -160,7 +160,7 @@ def get_hDL_M_modes_vs_t(**kwargs):
             
         elif ll1[i] == 3:
             Mwa01[i] = M1wa01_l3 / X1
-            Mwa1[i] = M1wa01_l3 / X1 + mm1[i] * C1_l3 * MOmegaS1
+            Mwa1[i] = M1wa01_l3 / X1 + mm1[i] * C1_l3 * MOmegaS1 
             Ia1[i] = Qa1_l3
             
         else:

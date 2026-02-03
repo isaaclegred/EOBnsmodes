@@ -136,6 +136,10 @@ def fmode_Momega(Lambda, which='hadronic'):
     Im_val = _poly_from_log_lambda(x, coeffs_Im)
 
     return Re_val, Im_val
+# https://journals.aps.org/prd/pdf/10.1103/PhysRevD.90.124023 Eq 5.1
+def M_omega_of_Lambda_and_I(Lambda, I, ell=2):
+    double_factorial = lambda n_odd : np.prod([1 + 2 * k for k in range(0, (n_odd+1)/2)])
+    return np.sqrt(4 * np.pi * ell / double_factorial(2 * ell - 1) * I / Lambda)
 
 #  I have no idea what this should actually be
 # for now this UR doesn't use the lambdas at all
