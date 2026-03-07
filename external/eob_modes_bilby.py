@@ -11,6 +11,7 @@ import matplotlib.ticker
 from matplotlib import cm
 import sys
 import bilby
+import ca_mass_dependent 
 
 import scipy.signal as signal
 
@@ -138,7 +139,7 @@ def fmode_Momega(Lambda, which='hadronic'):
     return Re_val, Im_val
 # https://journals.aps.org/prd/pdf/10.1103/PhysRevD.90.124023 Eq 5.1
 def M_omega_of_Lambda_and_I(Lambda, I, ell=2):
-    double_factorial = lambda n_odd : np.prod([1 + 2 * k for k in range(0, (n_odd+1)/2)])
+    double_factorial = lambda n_odd : np.prod([1 + 2 * k for k in range(0, int(n_odd+1/2))])
     return np.sqrt(4 * np.pi * ell / double_factorial(2 * ell - 1) * I / Lambda)
 
 #  I have no idea what this should actually be
@@ -188,9 +189,9 @@ def eval_eob_model(t, t0, luminosity_distance, mass_1, mass_2, chi_1, chi_2, lam
         'I1_M1_3':I_of_lambda(lambda_1) if I1 is None else I1, # Universal relation?  I-Love-Q?
         'lam1_l2_M1_5':lambda_1,
         'lam1_l3_M1_7':Lambda3_of_Lambda_2(lambda_1), # Universal relation?  
-        'M1wa01_l2':fmode_Momega(lambda_1, which='hadronic')[0], # Universal relation?  
+        'M1wa01_l2': M_omega_of_Lambda_and_I(lambda_1, I_of_lambda(lambda_1) if I1 is None else I1, ell=2), # Universal relation which takes into account Lambda and I
         'M1wa01_l3':f_ell_3_from_compactness(C_1), # Universal relation?  
-        'C1_l2':-0.25, # Universal relation? (What even is this?). Hang 
+        'C1_l2':ca_mass_dependent.Ca_of_M(mass_1_source), # Universal relation? (What even is this?). Hang 
         'C1_l3':-1./3, # Universal relation?
         'll1':np.array([2, 2, 2, 3, 3]), # this specifies the list of NS modes to be evolved; not GW modes!
         'mm1':np.array([2, 0, -2, 3, -3]), # this specifies the list of NS modes to be evolved; not GW modes!
@@ -199,9 +200,9 @@ def eval_eob_model(t, t0, luminosity_distance, mass_1, mass_2, chi_1, chi_2, lam
         'I2_M2_3':I_of_lambda(lambda_2) if I2 is None else I2, # Universal Relation? I-Love-Q?
         'lam2_l2_M2_5':lambda_2, # 0 for NSBH
         'lam2_l3_M2_7':Lambda3_of_Lambda_2(lambda_2), # 0 for NSBH # Universal Relation?
-        'M2wa02_l2':fmode_Momega(lambda_2, which='hadronic')[0], # Universal relation?
+        'M2wa02_l2': M_omega_of_Lambda_and_I(lambda_2, I_of_lambda(lambda_2) if I2 is None else I2, ell=2), # Universal relation which takes into account Lambda and I
         'M2wa02_l3':f_ell_3_from_compactness(C_2), # Universal relation?
-        'C2_l2':-0.25,
+        'C2_l2':ca_mass_dependent.Ca_of_M(mass_2_source), # Universal relation? (What even is this?). Hang 
         'C2_l3':-1./3,
         'll2':np.array([2, 2, 2, 3, 3]),
         'mm2':np.array([2, 0, -2, 3, -3]),
